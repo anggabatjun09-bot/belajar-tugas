@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+    <div class="header">
+        <img src="https://1.bp.blogspot.com/-5Y8kwLE021g/V5Fl5bj03dI/AAAAAAAAB3E/ihErxTudBdckTyOP0g1q2SaptGzsQ6a2wCK4B/s1600/Headersman13.jpg" alt="New Image" class="header-image">
+        
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pelaporan Bullying - SMA Negeri 13 Ambon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ffc107;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 86, 179, 0.8));
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            border: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .report-card {
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        #reportForm, #consultationForm, #adminLogin, #educationContent, #dashboard {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .hidden-section {
+            display: none;
+        }
+        
+        .active-section {
+            display: block;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .form-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('home')">
+                <i class="bi bi-shield-check"></i> SMAN 13 Ambon
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('home')"><i class="bi bi-house"></i> Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('report')"><i class="bi bi-megaphone"></i> Lapor</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('consultation')"><i class="bi bi-chat-square-text"></i> Konsultasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('education')"><i class="bi bi-book"></i> Edukasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showAdminLogin()"><i class="bi bi-shield-lock"></i> Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center" id="home">
+        <div class="container">
+            <h1 class="display-4">Stop Bullying di SMA Negeri 13 Ambon</h1>
+            <p class="lead">Laporkan bullying yang Anda alami atau saksikan. Bersama kita ciptakan lingkungan sekolah yang aman dan nyaman.</p>
+            <div class="mt-4">
+                <button class="btn btn-light btn-lg me-2" onclick="showSection('report')"><i class="bi bi-megaphone"></i> Laporkan Sekarang</button>
+                <button class="btn btn-outline-light btn-lg" onclick="showSection('education')"><i class="bi bi-book"></i> Pelajari Tentang Bullying</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Report Form Section -->
+        <section id="report" class="hidden-section">
+            <h2 class="mb-4"><i class="bi bi-megaphone form-icon"></i>Formulir Pelaporan Bullying</h2>
+            <form id="reportForm">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="reporterName" class="form-label"><i class="bi bi-person form-icon"></i>Nama Pelapor (Opsional)</label>
+                        <input type="text" class="form-control" id="reporterName" placeholder="Nama Anda">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="reporterClass" class="form-label"><i class="bi bi-people form-icon"></i>Kelas (Jika siswa)</label>
+                        <input type="text" class="form-control" id="reporterClass" placeholder="Contoh: XII IPA 1">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="victimName" class="form-label"><i class="bi bi-person-badge form-icon"></i>Nama Korban (Jika diketahui)</label>
+                    <input type="text" class="form-control" id="victimName" placeholder="Nama korban">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="bullyName" class="form-label"><i class="bi bi-person-x form-icon"></i>Nama Pelaku (Jika diketahui)</label>
+                    <input type="text" class="form-control" id="bullyName" placeholder="Nama pelaku">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="incidentDate" class="form-label"><i class="bi bi-calendar-event form-icon"></i>Tanggal Kejadian</label>
+                    <input type="date" class="form-control" id="incidentDate" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="incidentLocation" class="form-label"><i class="bi bi-geo-alt form-icon"></i>Lokasi Kejadian</label>
+                    <select class="form-select" id="incidentLocation" required>
+                        <option value="" selected disabled>Pilih lokasi</option>
+                        <option value="kelas">Kelas</option>
+                        <option value="kantor">Kantor</option>
+                        <option value="perpustakaan">Perpustakaan</option>
+                        <option value="lapangan">Lapangan</option>
+                        <option value="kantin">Kantin</option>
+                        <option value="toilet">Toilet</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="bullyType" class="form-label"><i class="bi bi-exclamation-triangle form-icon"></i>Jenis Bullying</label>
+                    <select class="form-select" id="bullyType" required>
+                        <option value="" selected disabled>Pilih jenis bullying</option>
+                        <option value="verbal">Verbal (mengejek, menghina, mengancam)</option>
+                        <option value="fisik">Fisik (memukul, menendang, merusak barang)</option>
+                        <option value="sosial">Sosial (mengucilkan, menyebarkan rumor)</option>
+                        <option value="cyber">Cyberbullying (melalui media sosial, pesan)</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="incidentDetails" class="form-label"><i class="bi bi-journal-text form-icon"></i>Detail Kejadian</label>
+                    <textarea class="form-control" id="incidentDetails" rows="5" placeholder="Jelaskan kejadian secara detail (siapa, apa, kapan, di mana, bagaimana)" required></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="evidence" class="form-label"><i class="bi bi-file-earmark-arrow-up form-icon"></i>Bukti (Jika ada)</label>
+                    <input type="file" class="form-control" id="evidence">
+                    <small class="text-muted">Anda dapat mengupload foto, video, atau dokumen pendukung</small>
+                </div>
+                
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="anonymous" checked>
+                    <label class="form-check-label" for="anonymous">Lapor secara anonim</label>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> Laporan Anda akan ditangani oleh tim anti-bullying sekolah dan tetap dijaga kerahasiaannya.
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-send"></i> Kirim Laporan</button>
+                </div>
+            </form>
+        </section>
+        
+        <!-- Consultation Section -->
+        <section id="consultation" class="hidden-section">
+            <h2 class="mb-4"><i class="bi bi-chat-square-text form-icon"></i>Konsultasi dan Bantuan</h2>
+            <form id="consultationForm">
+                <div class="mb-3">
+                    <label for="consultantName" class="form-label"><i class="bi bi-person form-icon"></i>Nama Anda</label>
+                    <input type="text" class="form-control" id="consultantName" placeholder="Nama Anda">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="consultantRole" class="form-label"><i class="bi bi-person-badge form-icon"></i>Anda sebagai</label>
+                    <select class="form-select" id="consultantRole">
+                        <option value="" selected disabled>Pilih peran Anda</option>
+                        <option value="siswa">Siswa</option>
+                        <option value="guru">Guru</option>
+                        <option value="orangtua">Orang Tua</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="contactMethod" class="form-label"><i class="bi bi-telephone form-icon"></i>Metode Konsultasi</label>
+                    <select class="form-select" id="contactMethod">
+                        <option value="online">Konsultasi Online (via Chat/Email)</option>
+                        <option value="offline">Bertemu Langsung</option>
+                        <option value="telepon">Telepon</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="consultationDetails" class="form-label"><i class="bi bi-journal-text form-icon"></i>Deskripsi Kebutuhan Anda</label>
+                    <textarea class="form-control" id="consultationDetails" rows="5" placeholder="Jelaskan bantuan apa yang Anda butuhkan" required></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> Tim konseling kami akan menghubungi Anda untuk mengatur jadwal konsultasi.
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-send"></i> Minta Bantuan</button>
+                </div>
+            </form>
+            
+            <div class="mt-5">
+                <h4><i class="bi bi-telephone"></i> Kontak Darurat</h4>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-person-hearts"></i> Konselor Sekolah</h5>
+                                <p class="card-text">Ibu Diana Malukuhery</p>
+                                <p class="card-text">0812 3456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-person-gear"></i> Wakil Kepala Sekolah</h5>
+                                <p class="card-text">Bapak Ahmad Rian</p>
+                                <p class="card-text">0813 4567 8901</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-person-video"></i> Guru BP/BK</h5>
+                                <p class="card-text">Ibu Siti Nurhayati</p>
+                                <p class="card-text">0814 5678 9012</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Admin Login Section -->
+        <section id="adminLogin" class="hidden-section">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0"><i class="bi bi-shield-lock"></i> Login Admin</h4>
+                        </div>
+                        <div class="card-body">
+                            <form id="adminForm">
+                                <div class="mb-3">
+                                    <label for="adminUsername" class="form-label">Username</label>
+                                    <input type="text" class="form-control" id="adminUsername" placeholder="Masukkan username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="adminPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="adminPassword" placeholder="Masukkan password" required>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Admin Dashboard -->
+        <section id="adminDashboard" class="hidden-section">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-speedometer2"></i> Dashboard Admin</h2>
+                <button class="btn btn-outline-danger" onclick="adminLogout()"><i class="bi bi-box-arrow-left"></i> Logout</button>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card bg-primary">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <h3 id="totalReports">24</h3>
+                        <p>Total Laporan</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card bg-success">
+                        <i class="bi bi-check-circle"></i>
+                        <h3 id="processedReports">15</h3>
+                        <p>Telah Ditangani</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card bg-warning">
+                        <i class="bi bi-hourglass-split"></i>
+                        <h3 id="pendingReports">6</h3>
+                        <p>Dalam Proses</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card bg-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <h3 id="urgentReports">3</h3>
+                        <p>Urgent</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Statistik Bullying per Jenis</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="bullyTypeChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Statistik Bullying per Lokasi</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="bullyLocationChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-list-ul"></i> Daftar Laporan Terbaru</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis</th>
+                                    <th>Lokasi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#2023-001</td>
+                                    <td>15/10/2023</td>
+                                    <td>Verbal</td>
+                                    <td>Kelas XII IPA 1</td>
+                                    <td><span class="badge bg-success">Selesai</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="showReportDetail(1)"><i class="bi bi-eye"></i> Detail</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2023-002</td>
+                                    <td>16/10/2023</td>
+                                    <td>Fisik</td>
+                                    <td>Lapangan</td>
+                                    <td><span class="badge bg-warning">Proses</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="showReportDetail(2)"><i class="bi bi-eye"></i> Detail</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2023-003</td>
+                                    <td>17/10/2023</td>
+                                    <td>Cyber</td>
+                                    <td>Online</td>
+                                    <td><span class="badge bg-danger">Urgent</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="showReportDetail(3)"><i class="bi bi-eye"></i> Detail</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#2023-004</td>
+                                    <td>18/10/2023</td>
+                                    <td>Sosial</td>
+                                    <td>Kantin</td>
+                                    <td><span class="badge bg-secondary">Baru</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" onclick="showReportDetail(4)"><i class="bi bi-eye"></i> Detail</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Riwayat Penanganan</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID Laporan</th>
+                                    <th>Tanggal Penanganan</th>
+                                    <th>Ditangani Oleh</th>
+                                    <th>Tindakan</th>
+                                    <th>Hasil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#2023-001</td>
+                                    <td>16/10/2023</td>
+                                    <td>Ibu Diana</td>
+                                    <td>Konseling dengan pelaku dan korban</td>
+                                    <td>Kedua pihak berdamai</td>
+                                </tr>
+                                <tr>
+                                    <td>#2023-002</td>
+                                    <td>17/10/2023</td>
+                                    <td>Bapak Ahmad</td>
+                                    <td>Pemanggilan orang tua</td>
+                                    <td>Monitoring lanjutan</td>
+                                </tr>
+                                <tr>
+                                    <td>#2023-003</td>
+                                    <td>18/10/2023</td>
+                                    <td>Tim Cyberbullying</td>
+                                    <td>Blokir konten dan edukasi</td>
+                                    <td>Konten dihapus</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Report Detail Modal (Hidden) -->
+            <div class="modal fade" id="reportDetailModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title">Detail Laporan #<span id="reportId"></span></h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Pelapor:</strong> <span id="detailReporter">Anonim</span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Tanggal Laporan:</strong> <span id="detailReportDate">15/10/2023</span></p>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Korban:</strong> <span id="detailVictim">Andi (XII IPA 1)</span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Pelaku:</strong> <span id="detailBully">Budi (XII IPA 1)</span></p>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <p><strong>Jenis Bullying:</strong> <span class="badge bg-danger" id="detailType">Verbal</span></p>
+                            </div>
+                            <div class="mb-3">
+                                <p><strong>Lokasi:</strong> <span id="detailLocation">Kelas XII IPA 1</span></p>
+                            </div>
+                            <div class="mb-3">
+                                <p><strong>Detail Kejadian:</strong></p>
+                                <div class="border p-3 rounded bg-light" id="detailDescription">
+                                    Korban dilaporkan menerima ejekan dan hinaan dari pelaku selama 1 minggu terakhir di dalam kelas saat jam istirahat. Pelaku sering memanggil korban dengan sebutan yang merendahkan di depan teman-temannya.
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <p><strong>Status:</strong> <span class="badge bg-success" id="detailStatus">Selesai</span></p>
+                            </div>
+                            <div class="mb-3">
+                                <p><strong>Bukti:</strong></p>
+                                <div id="detailEvidence">
+                                    Pesan WhatsApp screenshot (wabot_evidence.jpg)
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="mb-3">
+                                <h6>Penanganan:</h6>
+                                <div class="border p-3 rounded bg-light" id="detailAction">
+                                    Telah dilakukan mediasi oleh konselor sekolah pada 16/10/2023 antara korban dan pelaku. Pelaku telah meminta maaf dan berjanji tidak mengulangi perbuatannya.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                            <button type="button" class="btn btn-primary">Cetak Laporan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" class="hidden-section">
+            <h2 class="mb-4"><i class="bi bi-book"></i> Edukasi Tentang Bullying</h2>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-question-circle-fill fs-1 text-primary me-3"></i>
+                                <h4 class="mb-0">Apa itu Bullying?</h4>
+                            </div>
+                            <p>Bullying adalah perilaku agresif berulang yang melibatkan ketidakseimbangan kekuatan, baik fisik, sosial, atau psikologis antara pelaku dan korban.</p>
+                            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bullyingDefinitionModal">Pelajari Lebih Lanjut</button>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-exclamation-triangle-fill fs-1 text-warning me-3"></i>
+                                <h4 class="mb-0">Jenis-Jenis</h4>
+                            </div>
+                            <ul>
+                                <li>Verbal (ejekan, hinaan)</li>
+                                <li>Fisik (pemukulan, perusakan barang)</li>
+                                <li>Sosial (pengucilan)</li>
+                                <li>Cyber (media sosial)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-emoji-frown-fill fs-1 text-danger me-3"></i>
+                                <h4 class="mb-0">Dampak</h4>
+                            </div>
+                            <p>Trauma, depresi, penurunan prestasi, hingga keinginan bunuh diri pada kasus ekstrim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-check-circle"></i> Cara Mencegah Bullying</h5>
+                        </div>
+                        <div class="card-body">
+                            <ol>
+                                <li>Bangun kepercayaan diri yang kuat</li>
+                                <li>Pilih lingkungan pertemanan yang positif</li>
+                                <li>Laporkan tindakan bullying segera</li>
+                                <li>Jangan menanggapi provokasi pelaku</li>
+                                <li>Bina hubungan baik dengan guru dan orang tua</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-shield-check"></i> Tips untuk Saksi Bullying</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li>Jangan ikut tertawa atau mendukung pelaku</li>
+                                <li>Dukung korban secara moral</li>
+                                <li>Laporkan ke guru atau orang dewasa terdekat</li>
+                                <li>Jadilah teman bagi korban</li>
+                                <li>Bantu cari solusi bersama</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-file-earmark-text"></i> Dokumen Penting</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="bi bi-file-pdf text-danger"></i> Panduan Penanganan Bullying untuk Sekolah (PDF)
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="bi bi-file-text text-primary"></i> Peraturan Sekolah Tentang Bullying
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="bi bi-link-45deg"></i> Situs KPAI - Perlindungan Anak Indonesia
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>SMA Negeri 13 Ambon</h5>
+                    <p>Jalan Jenderal Sudirman <br>Ambon, Maluku<br>Indonesia</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Kontak Kami</h5>
+                    <p><i class="bi bi-telephone"></i> (0911) 123456<br>
+                    <i class="bi bi-envelope"></i> sman13ambon@angga.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Jam Operasional</h5>
+                    <p>Senin-Jumat: 08.00-16.00 WIT<br>
+                    Sabtu: 08.00-12.00 WIT<br>
+                    Minggu: Tutup</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <p class="mb-0">&copy; 2023 SMA Negeri 13 Ambon - Sistem Pelaporan Bullying. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Show default section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            
+            // Form submissions
+            document.getElementById('reportForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Laporan Anda telah berhasil dikirim. Terima kasih atas laporannya. Tim kami akan segera menindaklanjuti.');
+                this.reset();
+                showSection('home');
+            });
+            
+            document.getElementById('consultationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Permintaan konsultasi Anda telah berhasil dikirim. Tim konseling akan menghubungi Anda segera.');
+                this.reset();
+                showSection('home');
+            });
+            
+            document.getElementById('adminForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('adminUsername').value;
+                const password = document.getElementById('adminPassword').value;
+                
+                // Simple admin authentication (in real app, use backend)
+                if(username === 'admin' && password === 'sma13ambon') {
+                    document.getElementById('adminLogin').classList.remove('active-section');
+                    document.getElementById('adminLogin').classList.add('hidden-section');
+                    document.getElementById('adminDashboard').classList.remove('hidden-section');
+                    document.getElementById('adminDashboard').classList.add('active-section');
+                    renderCharts();
+                    
+                    // Initialize the modal
+                    const reportModal = new bootstrap.Modal(document.getElementById('reportDetailModal'));
+                } else {
+                    alert('Username atau password salah. Silakan coba lagi.');
+                }
+            });
+        });
+        
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('#report, #consultation, #education, #home, #adminLogin, #adminDashboard').forEach(section => {
+                section.classList.remove('active-section');
+                section.classList.add('hidden-section');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden-section');
+            document.getElementById(sectionId).classList.add('active-section');
+            
+            // If showing dashboard, render charts
+            if(sectionId === 'adminDashboard') {
+                renderCharts();
+            }
+        }
+        
+        function showAdminLogin() {
+            showSection('adminLogin');
+        }
+        
+        function adminLogout() {
+            document.getElementById('adminDashboard').classList.remove('active-section');
+            document.getElementById('adminDashboard').classList.add('hidden-section');
+            document.getElementById('adminLogin').classList.remove('hidden-section');
+            document.getElementById('adminLogin').classList.add('active-section');
+            document.getElementById('adminForm').reset();
+        }
+        
+        function showReportDetail(reportId) {
+            // In a real app, this would fetch data from backend
+            const reportData = getSampleReportData(reportId);
+            
+            document.getElementById('reportId').textContent = reportId.toString().padStart(3, '0');
+            document.getElementById('detailReporter').textContent = reportData.reporter;
+            document.getElementById('detailReportDate').textContent = reportData.date;
+            document.getElementById('detailVictim').textContent = reportData.victim;
+            document.getElementById('detailBully').textContent = reportData.bully;
+            document.getElementById('detailType').textContent = reportData.type;
+            document.getElementById('detailType').className = 'badge ' + reportData.typeClass;
+            document.getElementById('detailLocation').textContent = reportData.location;
+            document.getElementById('detailDescription').textContent = reportData.description;
+            document.getElementById('detailStatus').textContent = reportData.status;
+            document.getElementById('detailStatus').className = 'badge ' + reportData.statusClass;
+            document.getElementById('detailEvidence').textContent = reportData.evidence;
+            document.getElementById('detailAction').textContent = reportData.action;
+            
+            // Show the modal
+            const reportModal = new bootstrap.Modal(document.getElementById('reportDetailModal'));
+            reportModal.show();
+        }
+        
+        function getSampleReportData(id) {
+            const reports = [
+                {
+                    reporter: "Anonim",
+                    date: "15/10/2023",
+                    victim: "Andi (XII IPA 1)",
+                    bully: "Budi (XII IPA 1)",
+                    type: "Verbal",
+                    typeClass: "bg-danger",
+                    location: "Kelas XII IPA 1",
+                    description: "Korban dilaporkan menerima ejekan dan hinaan dari pelaku selama 1 minggu terakhir di dalam kelas saat jam istirahat. Pelaku sering memanggil korban dengan sebutan yang merendahkan di depan teman-temannya.",
+                    status: "Selesai",
+                    statusClass: "bg-success",
+                    evidence: "Pesan WhatsApp screenshot (wabot_evidence.jpg)",
+                    action: "Telah dilakukan mediasi oleh konselor sekolah pada 16/10/2023 antara korban dan pelaku. Pelaku telah meminta maaf dan berjanji tidak mengulangi perbuatannya."
+                },
+                {
+                    reporter: "Citra (XII IPA 2)",
+                    date: "16/10/2023",
+                    victim: "Dewi (XII IPA 2)",
+                    bully: "Kelompok siswa XII IPA 1",
+                    type: "Sosial",
+                    typeClass: "bg-warning",
+                    location: "Lapangan sekolah",
+                    description: "Korban dilaporkan sengaja diucilkan oleh sekelompok siswa saat jam istirahat. Mereka selalu meninggalkan korban saat makan siang dan tidak mengajaknya bergabung dalam kegiatan kelompok.",
+                    status: "Dalam Proses",
+                    statusClass: "bg-warning",
+                    evidence: "Video rekaman CCTV",
+                    action: "Sedang dalam proses konseling individu dengan korban dan pelaku. Orang tua telah dipanggil untuk pertemuan besok."
+                },
+                {
+                    reporter: "Orang Tua Wildan",
+                    date: "17/10/2023",
+                    victim: "Wildan (X IPA 3)",
+                    bully: "Akun Instagram @anonymous123",
+                    type: "Cyber",
+                    typeClass: "bg-info",
+                    location: "Instagram",
+                    description: "Korban menerima pesan ancaman dan komentar kasar melalui akun Instagram anonim. Pelaku juga menyebarkan foto korban yang sudah dimodifikasi untuk dipermalukan.",
+                    status: "Urgent",
+                    statusClass: "bg-danger",
+                    evidence: "Screenshot pesan dan komentar",
+                    action: "Tim IT sekolah sedang berkoordinasi dengan pihak Instagram untuk melacak akun dan menghapus konten. Polisi cyber telah dihubungi."
+                },
+                {
+                    reporter: "Pak Guru Heru",
+                    date: "18/10/2023",
+                    victim: "Rina (XI IPS 2)",
+                    bully: "Siska (XI IPS 2)",
+                    type: "Fisik",
+                    typeClass: "bg-primary",
+                    location: "Kantin sekolah",
+                    description: "Korban didorong saat sedang mengantri di kantin sehingga jatuh dan makanan tumpah. Pelaku diketahui sering melakukan tindakan fisik terhadap korban.",
+                    status: "Baru",
+                    statusClass: "bg-secondary",
+                    evidence: "Laporan saksi mata",
+                    action: "Belum ditangani"
+                }
+            ];
+            
+            return reports[id-1] || reports[0];
+        }
+        
+        function renderCharts() {
+            // Bully Type Chart
+            const typeCtx = document.getElementById('bullyTypeChart').getContext('2d');
+            new Chart(typeCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Verbal', 'Fisik', 'Sosial', 'Cyber'],
+                    datasets: [{
+                        data: [12, 5, 4, 3],
+                        backgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56',
+                            '#4BC0C0'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Bully Location Chart
+            const locationCtx = document.getElementById('bullyLocationChart').getContext('2d');
+            new Chart(locationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Kelas', 'Lapangan', 'Kantin', 'Kamar Mandi', 'Online'],
+                    datasets: [{
+                        label: 'Jumlah Kejadian',
+                        data: [8, 5, 4, 2, 5],
+                        backgroundColor: '#4A8DFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
